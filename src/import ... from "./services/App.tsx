@@ -8,7 +8,6 @@ import { motion, AnimatePresence } from "motion/react";
 import { 
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, Legend 
 } from 'recharts';
-import { getAddressFromCoords } from "./services/geminiService";
 import { 
   Signal, Wifi, BatteryFull, Bell, ChevronDown, Search, 
   SlidersHorizontal, Flame, Utensils, Soup, IceCream, 
@@ -84,7 +83,7 @@ export default function App() {
         setAddress(`Mencari alamat... (${latitude.toFixed(4)}, ${longitude.toFixed(4)})`);
         
         // Fetch real address using Gemini + Google Maps grounding
-        const result = await getAddressFromCoords(latitude, longitude);
+        setCustomerAddress("Alamat belum tersedia");
         setAddress(result.text);
         setMapsUrl(result.url);
       }, (error) => {
@@ -2862,4 +2861,5 @@ function StatusScreen({ onBack, onGoHome, activeOrder, onClearOrder, cart, onExt
     </motion.div>
   );
 }
+
 
