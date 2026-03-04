@@ -8,7 +8,6 @@ import { motion, AnimatePresence } from "motion/react";
 import { 
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, Legend 
 } from 'recharts';
-import { getAddressFromCoords } from "./services/geminiService";
 import { 
   Signal, Wifi, BatteryFull, Bell, ChevronDown, Search, 
   SlidersHorizontal, Flame, Utensils, Soup, IceCream, 
@@ -2862,4 +2861,5 @@ function StatusScreen({ onBack, onGoHome, activeOrder, onClearOrder, cart, onExt
     </motion.div>
   );
 }
+
 
